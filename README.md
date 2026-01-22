@@ -8,24 +8,24 @@ This project demonstrates a multi-service Docker environment with:
 - **Custom base Docker image** (`local-base:1.0`) - Shared base for both applications
 
 ## 🏗️ Architecture
-  ┌─────────┐
-  │ Client  │
-  └────┬────┘
-       │
-       ▼
-  ┌─────────┐
-  │  demo   │  (public app, port 8081)
-  └────┬────┘
-       │
-       ▼
-  ┌────────────┐
-  │ iternal-app│  (internal only, port 8080)
-  └────┬───────┘
-       │
-       ▼
-  ┌─────────┐
-  │ Postgres│
-  └─────────┘
+┌─────────┐
+│ Client │
+└────┬────┘
+│
+▼
+┌─────────┐
+│ demo │ (public app, port 8081)
+└────┬────┘
+│
+▼
+┌────────────┐
+│ iternal-app│ (internal only, port 8080)
+└────┬───────┘
+│
+▼
+┌─────────┐
+│ Postgres│
+└─────────┘
 
 ## 📁 Project Structure
 
