@@ -1,0 +1,51 @@
+1. Направих проектите
+Създадох 2 Spring Boot проекта с Gradle
+
+Първи проект: demo (основно приложение)
+Втори проект: iternal-app (приложение за логове)
+
+Заредих всички необходими зависимости
+
+2. Написах кода
+В demo приложението:
+
+SecurityConfig - Bean, който премахва нуждата от оторизация
+User.java - клас за потребител
+UserController.java - има endpoint /users/{id}
+InternalFileClient.java - праща съобщения към второто приложение
+UserService - съдържа необходимата логика за откриване на потребителя в базата
+UserRepository - JPA функционалности
+Messages - връща низ, който се използва при съхранение на логовете
+
+В iternal-app приложението:
+LogController.java - приема POST заявки на /internal/logs
+FileService.java - записва текст във файл
+
+3. Настроих базата данни
+Добавих настройки в application.properties за връзка с PostgreSQL
+Използвах JPA за автоматично създаване на таблици
+
+4. Направих Docker файлове
+Създадох Base Dockerfile
+
+За всяко приложение създадох Dockerfile, който използва базовият файл:
+Първи стъпка: Gradle build
+Втори стъпка: Копирам JAR файла и го пускам
+
+Към iternal-app в application.properties добавих допълнителна конфигорация,
+за да проследя състоянието на приложението.
+
+5. Направих docker-compose.yml
+Дефинирах 3 услуги:
+
+postgres - база данни
+app - моето demo приложение
+iternal - приложението за логове
+
+6. Пуснах проекта
+docker-compose up --build
+
+7. Тествах
+Заредих http://localhost:8081/users/1 в Postman
+
+Проверих файла logs/output.txt за записани логове

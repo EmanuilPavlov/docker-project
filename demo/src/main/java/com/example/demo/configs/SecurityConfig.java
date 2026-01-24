@@ -15,9 +15,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll()  // Allow all requests without auth
+                        .anyRequest().permitAll()
                 )
-                .csrf(AbstractHttpConfigurer::disable);  // Disable CSRF for API testing
+                .csrf(AbstractHttpConfigurer::disable);
 
         return http.build();
     }
